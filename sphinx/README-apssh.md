@@ -10,21 +10,24 @@ written on top of `asyncio` and `asyncssh`.
 Note that, in addition to the `apssh` command, the library comes with
 * a class `SshJob` that can be used in conjunction
 with `asynciojobs` to write scenarios that are more elaborate than just sending
-the same command on a bunch of hosts. This is presented in more details in
-`README-jobs.md`
+the same command on a bunch of hosts. See the API documentation for more details.
 * a `appush` binary for doing multiple concurrent file copies
 
 ## How to get it
 
 ### Requirement
 
-`apssh` requires python-3.5, as it uses the latest syntax constructions `async
-def` and `await` instead of the former `@asyncio.coroutine` and `yield from`
-idioms.
+`apssh` requires python-3.10 or higher.
 
 ### Installation
 ```
-[sudo] pip install apssh
+pip install apssh
+```
+
+or, to get just the commands in their own environment
+
+```
+uv tool install apssh
 ```
 
 ## 2 major modes : well-known commands, or local scripts
@@ -138,7 +141,7 @@ it will cause the `true` command to be run on hosts `host1`, `host2`, `host3`,
 also you may run e.g.
 
 ```bash
-apssh -t 'foo,user@bar,user1@gw->user2@tutu` true
+apssh -t 'foo,user@bar,user1@gw->user2@tutu' true
 ```
 
 which would run the `true` command on 3 ssh endpoints:

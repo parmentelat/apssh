@@ -17,7 +17,10 @@ then on the guest
 
 ```bash
 cd /media/git/apssh
-source .venv/bin/activate
+# the folder is shared with the host, whose venv is in .venv
+export UV_PROJECT_ENVIRONMENT=.venv-utm
+uv sync --extra tests
+source .venv-utm/bin/activate
 # optional
 export PYTHONTRACEMALLOC=1
 pytest
@@ -78,9 +81,9 @@ dnf install -y xorg-x11-server-Xorg xorg-x11-xauth xterm
 * ran into some kind of trap with `pytest`:
   * `uv tool install pytest` apparently installs `pytest` systemwide
   * **BUT** then running the tests fails and consistently does not find dependent modules
-  * so I had to `pip install pytest` in the venv instead
+  * the right way is to have `pytest` in the venv, which `uv sync --extra tests` does
 * the equivalent of `pip install -r requirements.txt` is now
-  * `uv pip install -r pyproject.toml`
+  * `uv sync`
 * `uv tree` is nice, it shows the resolved deps with their versions
 
 ----
@@ -138,14 +141,6 @@ all the rest is now obsolete and kept just in case only
   dnf install -y virtualbox-guest-additions
   ```
 
-* install miniconda
-
-  ```bash
-  cd /tmp
-  curl -O https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh
-  bash Miniconda3-py39_4.12.0-Linux-x86_64.sh
-  ```
-
 ***reboot for the guest-additions to kick in***
 
 * dnf installs
@@ -154,24 +149,6 @@ all the rest is now obsolete and kept just in case only
   dnf install -y graphviz gcc tcpdump git 
   # for X11 forwarding - xterm is useful for tests
   dnf install -y xorg-x11-server-Xorg xorg-x11-xauth xterm
-  ```
-
-### conda envs
-
-* create and fill a conda env, e.g. to test on python3.9
-
-  ```bash
-  conda create -n py39 python=3.9
-  conda activate py39
-  pip install psutil orderedset graphviz pytest
-  pip install -e /media/sf_asynciojobs /media/sf_apssh
-  ```
-* use it to run tests
-
-  ```bash
-  conda activate py39
-  cd /media/sf_apssh
-  pytest   # or make tests
   ```
 
 ### sample output

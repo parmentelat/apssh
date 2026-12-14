@@ -13,6 +13,32 @@ This tool leverages the Python asynchronous paradigm and comes with
 
 Please refer to <http://apssh.readthedocs.io/> for a complete documentation bundle.
 
+## installation
+
+```bash
+pip install apssh
+# or, to get just the commands, in their own environment
+uv tool install apssh
+```
+
+## development
+
+This project is developed with [uv](https://docs.astral.sh/uv/)
+
+```bash
+# create or update .venv, with apssh installed in editable mode
+uv sync --all-extras
+# run the code from this folder
+uv run apssh --version
+# run the tests - see tests/AA-SETUP.md for the required setup
+make tests
+# build the documentation
+uv run --extra readthedocs make doc
+# publish a release on pypi (needs a token in UV_PUBLISH_TOKEN)
+uv build --clear
+uv publish
+```
+
 ## what is `nepi-ng` ?
 
 Originally, the idea presented here addresses the needs of experimental

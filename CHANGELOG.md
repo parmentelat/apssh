@@ -1,6 +1,12 @@
 # ChangeLog
 
-## 0.28.0
+## 0.29.0 - 2026 Dec 14
+
+* no user-facing change
+* use uv instead of conda for develop
+* use 3.15 for building the docs on rtd
+
+## 0.28.0 - 2026 Oct 30
 
 * apssh, appush and appull now honour the ssh client config (`~/.ssh/config`):
   `Host` aliases, `HostName`, `User`, `Port`, `IdentityFile`, `ProxyJump`

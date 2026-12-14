@@ -4,6 +4,8 @@ sphinx/
 build/
 graphic-loader*
 tests/test_*
+# the line above is for test outputs, not for the test code
+!tests/test_*.py
 apssh.egg-info
 tests/service*
 20*
